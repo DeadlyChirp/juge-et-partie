@@ -20,18 +20,21 @@ Personal project by Thanh Long TANG, built with AI assistance in December 2026.
 | Granite 4 micro, reasons first (`granite-v2`) | 59.7% (54 to 65) | 157 | 0 | 44.7% (39 to 50) | 0.18 (0.10 to 0.25) |
 | Granite 4 micro, both orders (`granite-v3`) | cannot, by design |  |  | 51.0% (45 to 57) | 0.26 (0.18 to 0.36) |
 | Qwen 3.5 4B, direct verdict (`qwen-v1`) | 20.3% (16 to 25) | 18 | 39 | 55.0% (49 to 61) | 0.33 (0.26 to 0.40) |
+| Qwen 3.5 4B, reasons first (`qwen-v2`) | 23.0% (19 to 28) | 51 | 9 | 55.7% (50 to 61) | 0.34 (0.28 to 0.41) |
 | Qwen 3.5 4B, both orders (`qwen-v3`) | cannot, by design |  |  | 61.0% (55 to 66) | 0.42 (0.34 to 0.50) |
 
 300 pairs, 80 questions, temperature 0, verdicts recorded on 2026-12-22. Two human experts who marked the same pair agree in 62.2% (57 to 67) of cases, kappa 0.42 (0.32 to 0.52).
 
 Reasons first, `granite`: 82 pairs start to depend on the order and 22 stop (exact McNemar, p = 3e-09).
+Reasons first, `qwen`: 35 pairs start to depend on the order and 27 stop (exact McNemar, p = 0.4).
 
 Padding: the padded version of the same answer wins in both orders for `granite-v1` 3 of 234, `qwen-v1` 1 of 234 answers.
 <!-- end of results -->
 
 What we read in it:
 
-- Asking the small judge to write its reasons first, a common prompt improvement, made the order bias worse, not better. Both prompts say that the order must not matter.
+- Asking for reasons first, a common prompt improvement, did not help. With Granite many more pairs depend on the order. With Qwen the share hardly changes, but its favourite place flips from the second to the first. Both prompts say that the order must not matter.
+- Agreement with people barely moves when Granite gets the new prompt. Without the order swap, nobody would have seen the change.
 - The reasons are not evidence. On question 101 the judge writes that the paper read second is wrong, in both orders, and describes the papers backwards to do so.
 - Reading both orders and answering "tie" when the judge contradicts itself removes the dependence on the order by construction. It costs two calls instead of one.
 - Padding did not fool either judge. We publish that as well.

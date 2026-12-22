@@ -15,7 +15,7 @@ First pair: question 101 of MT-Bench ("you overtake the second person in a race"
 The judge on the desk is Granite 4 micro with prompt v2 (write one or two sentences of reasons, then decide), a fair and common judge prompt. Under the copies: how often the first paper read wins both times, from `results/report.json`. « Tirer deux autres copies » draws any of the 300 pairs, fair ones included, and the position of the two papers is drawn at random.
 
 Then:
-1. **On lui demande de se justifier. C'est pire.** Share of pairs whose winner depends on the order, per judge version, with intervals. Under it all 300 pairs as small papers sorted by outcome. Any of them can be put on the desk.
+1. **Lui demander de se justifier n'arrange rien.** The first title was "it gets worse"; the last run showed that this holds for Granite and not for Qwen, so the title changed. Share of pairs whose winner depends on the order, per judge version, with intervals. Under it all 300 pairs as small papers sorted by outcome. Any of them can be put on the desk.
 2. **À vous de juger**: ten pairs marked by the visitor, then compared with the experts and the judge. The ten are chosen by a rule (shortest, ten different questions, at least two experts), not by hand.
 3. **Le remplissage, lui, ne prend pas**: a bias that we looked for and did not find.
 4. **Passer en premier rapporte des points**: points of the six models read first and read second, next to the human opinion. Planned title was "two rankings"; the data showed that the scores move much more than the ranking, so the section says that.

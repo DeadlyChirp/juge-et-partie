@@ -260,7 +260,7 @@ main .ten [tabindex="-1"]:focus { outline: none; }
 
 /* ranking, on graph paper */
 .graph {
-  margin-top: 18px; padding: 18px 26px 12px; background-color: #fdfaf1;
+  margin-top: 18px; padding: 18px 28px 22px; background-color: #fdfaf1;
   background-image: linear-gradient(#c9874a59 1px, transparent 0), linear-gradient(90deg, #c9874a59 1px, transparent 0), linear-gradient(#c9874a26 1px, transparent 0), linear-gradient(90deg, #c9874a26 1px, transparent 0);
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
   box-shadow: 0 1px 1px #17322759, 0 9px 14px -5px #17322766;
@@ -275,8 +275,17 @@ main .ten [tabindex="-1"]:focus { outline: none; }
 .dot-human { width: 5px; background: var(--ink); }
 .dot-human.dot { top: 0; height: 24px; }
 .legend i.dot-human { width: 5px; height: 18px; }
-.graph-axis { position: relative; height: 24px; margin-top: 2px; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.graph-axis span { position: absolute; translate: -50% 0; background: #fdfaf1; padding: 0 2px; }
+/* The axis is a beech school ruler laid under the rows: a long mark every five points, and one per point when there is room. */
+.graph-axis {
+  position: relative; z-index: 0; height: 44px; margin-top: 12px; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.graph-axis::after { content: ''; position: absolute; z-index: -1; inset: 0 -1px 0 0; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 0 5%) 0 0 / 100% 14px no-repeat; }
+.graph-axis::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 -18px; border-radius: 2px;
+  background: linear-gradient(#e9cb97, #d9b174 70%, #c99c5b); box-shadow: 0 1px 1px #17322780, 0 5px 7px -2px #17322780;
+}
+.graph-axis span { position: absolute; bottom: 5px; translate: -50% 0; }
+.graph-axis span:last-child { translate: -78% 0; }
 
 /* gate, on a school record */
 .controls { display: grid; gap: 0 32px; }
@@ -313,9 +322,10 @@ footer p + p { margin-top: 8px; }
   .bar em { top: 7px; }
   .choice-value { grid-area: 1 / 4; }
   .ten-pair { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .graph { padding: 24px 40px 14px; }
+  .graph { padding: 24px 48px 26px; }
   .graph-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 6px 0; }
   .graph-axis { margin-left: 150px; }
+  .graph-axis::before { background: repeating-linear-gradient(90deg, #12231cb3 0 1px, transparent 0 1%) 18px 0 / calc(100% - 36px) 7px no-repeat, linear-gradient(#e9cb97, #d9b174 70%, #c99c5b); }
   .controls { grid-template-columns: 1fr 1fr; align-items: end; }
   .record { display: grid; grid-template-columns: 1.100fr 1fr; gap: 40px; padding: 28px 32px 30px; }
   .record-verdict { margin-top: 0; }

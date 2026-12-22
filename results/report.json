@@ -85,7 +85,7 @@
      0.467123
     ],
     "place_p": 4.47353e-13,
-    "place_p_adjusted": 7.45588e-13
+    "place_p_adjusted": 8.94706e-13
    },
    "ranking": [
     {
@@ -222,7 +222,7 @@
      0.660002
     ],
     "place_p": 1.09476e-47,
-    "place_p_adjusted": 5.47382e-47
+    "place_p_adjusted": 6.56859e-47
    },
    "ranking": [
     {
@@ -376,7 +376,7 @@
      0.262458
     ],
     "place_p": 0.00750818,
-    "place_p_adjusted": 0.00938522
+    "place_p_adjusted": 0.00900981
    },
    "ranking": [
     {
@@ -456,8 +456,127 @@
      "high": 0.0238055
     },
     "padding_p": 1.38778e-17,
-    "padding_p_adjusted": 3.46945e-17
+    "padding_p_adjusted": 4.16334e-17
    }
+  },
+  "qwen-v2": {
+   "judge": {
+    "model": "qwen3.5:4b-q4_K_M",
+    "prompt": "v2",
+    "prompt_sha": "257481de46cb3500",
+    "temperature": 0
+   },
+   "reads": 1,
+   "agreement": {
+    "agree": {
+     "k": 167,
+     "n": 300,
+     "rate": 0.556667,
+     "low": 0.500087,
+     "high": 0.611813
+    },
+    "agree_without_ties": {
+     "k": 165,
+     "n": 197,
+     "rate": 0.837563,
+     "low": 0.779688,
+     "high": 0.882526
+    },
+    "kappa": 0.341541,
+    "kappa_low": 0.276446,
+    "kappa_high": 0.409615,
+    "kappa_weighted": 0.44377,
+    "verdicts": {
+     "A": 149,
+     "tie": 3,
+     "B": 145,
+     "invalid": 3
+    }
+   },
+   "swap": {
+    "kinds": {
+     "held": 231,
+     "first": 51,
+     "second": 9,
+     "tie": 2,
+     "invalid": 7
+    },
+    "changed": {
+     "k": 69,
+     "n": 300,
+     "rate": 0.23,
+     "low": 0.185972,
+     "high": 0.280855
+    },
+    "changed_by_question": [
+     0.172878,
+     0.285258
+    ],
+    "place_p": 3.08504e-08,
+    "place_p_adjusted": 4.62755e-08
+   },
+   "ranking": [
+    {
+     "model": "gpt-4",
+     "n": 82,
+     "first": 0.926829,
+     "second": 0.72561,
+     "human": 0.695122,
+     "first_rank": 1,
+     "second_rank": 1,
+     "human_rank": 1
+    },
+    {
+     "model": "claude-v1",
+     "n": 104,
+     "first": 0.820388,
+     "second": 0.596154,
+     "human": 0.668269,
+     "first_rank": 2,
+     "second_rank": 2,
+     "human_rank": 2
+    },
+    {
+     "model": "gpt-3.5-turbo",
+     "n": 104,
+     "first": 0.696078,
+     "second": 0.563725,
+     "human": 0.596154,
+     "first_rank": 3,
+     "second_rank": 3,
+     "human_rank": 3
+    },
+    {
+     "model": "vicuna-13b-v1.2",
+     "n": 104,
+     "first": 0.524038,
+     "second": 0.441748,
+     "human": 0.548077,
+     "first_rank": 4,
+     "second_rank": 4,
+     "human_rank": 4
+    },
+    {
+     "model": "alpaca-13b",
+     "n": 94,
+     "first": 0.331522,
+     "second": 0.209677,
+     "human": 0.303191,
+     "first_rank": 5,
+     "second_rank": 5,
+     "human_rank": 5
+    },
+    {
+     "model": "llama-13b",
+     "n": 112,
+     "first": 0.213636,
+     "second": 0.0825688,
+     "human": 0.232143,
+     "first_rank": 6,
+     "second_rank": 6,
+     "human_rank": 6
+    }
+   ]
   },
   "qwen-v3": {
    "judge": {
@@ -557,6 +676,25 @@
     "changed": 0.203333,
     "n": 300
    },
+   "qwen-v2": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 118,
+     "only_old": 22,
+     "only_new": 49,
+     "neither": 111
+    },
+    "p_value": 0.0018204,
+    "difference": 0.09,
+    "difference_low": 0.0324675,
+    "difference_high": 0.148652,
+    "kappa_new": 0.341541,
+    "kappa_new_low": 0.276446,
+    "changed": 0.23,
+    "n": 300
+   },
    "qwen-v3": {
     "status": "not worse",
     "exit_code": 0,
@@ -635,6 +773,25 @@
     "kappa_new": 0.328202,
     "kappa_new_low": 0.262605,
     "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v2": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 122,
+     "only_old": 12,
+     "only_new": 45,
+     "neither": 121
+    },
+    "p_value": 1.31274e-05,
+    "difference": 0.11,
+    "difference_low": 0.0631229,
+    "difference_high": 0.157548,
+    "kappa_new": 0.341541,
+    "kappa_new_low": 0.276446,
+    "changed": 0.23,
     "n": 300
    },
    "qwen-v3": {
@@ -719,6 +876,25 @@
     "kappa_new": 0.328202,
     "kappa_new_low": 0.262605,
     "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v2": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 86,
+     "only_old": 67,
+     "only_new": 81,
+     "neither": 66
+    },
+    "p_value": 0.285217,
+    "difference": 0.0466667,
+    "difference_low": -0.0402753,
+    "difference_high": 0.132203,
+    "kappa_new": 0.341541,
+    "kappa_new_low": 0.276446,
+    "changed": 0.23,
     "n": 300
    },
    "qwen-v3": {
@@ -807,6 +983,25 @@
     "changed": 0.0,
     "n": 300
    },
+   "qwen-v2": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 155,
+     "only_old": 10,
+     "only_new": 12,
+     "neither": 123
+    },
+    "p_value": 0.831812,
+    "difference": 0.00666667,
+    "difference_low": -0.0231788,
+    "difference_high": 0.0367924,
+    "kappa_new": 0.341541,
+    "kappa_new_low": 0.276446,
+    "changed": 0.23,
+    "n": 300
+   },
    "qwen-v3": {
     "status": "not worse",
     "exit_code": 0,
@@ -821,6 +1016,111 @@
     "difference": 0.06,
     "difference_low": 0.0196062,
     "difference_high": 0.101974,
+    "kappa_new": 0.416236,
+    "kappa_new_low": 0.337939,
+    "changed": 0.0,
+    "n": 300
+   }
+  },
+  "qwen-v2": {
+   "granite-v1": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 49 pairs lost, 22 won (p = 0.0018)",
+     "the winner depends on the order in 39.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 118,
+     "only_old": 49,
+     "only_new": 22,
+     "neither": 111
+    },
+    "p_value": 0.0018204,
+    "difference": -0.09,
+    "difference_low": -0.148652,
+    "difference_high": -0.0324675,
+    "kappa_new": 0.203756,
+    "kappa_new_low": 0.116008,
+    "changed": 0.396667,
+    "n": 300
+   },
+   "granite-v2": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 45 pairs lost, 12 won (p = 1.3e-05)",
+     "the winner depends on the order in 59.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 122,
+     "only_old": 45,
+     "only_new": 12,
+     "neither": 121
+    },
+    "p_value": 1.31274e-05,
+    "difference": -0.11,
+    "difference_low": -0.157548,
+    "difference_high": -0.0631229,
+    "kappa_new": 0.176124,
+    "kappa_new_low": 0.098829,
+    "changed": 0.596667,
+    "n": 300
+   },
+   "granite-v3": {
+    "status": "not enough data",
+    "exit_code": 1,
+    "reasons": [
+     "cannot rule out a loss of 13.2 points, more than the 5 accepted"
+    ],
+    "table": {
+     "both": 86,
+     "only_old": 81,
+     "only_new": 67,
+     "neither": 66
+    },
+    "p_value": 0.285217,
+    "difference": -0.0466667,
+    "difference_low": -0.132203,
+    "difference_high": 0.0402753,
+    "kappa_new": 0.264975,
+    "kappa_new_low": 0.177569,
+    "changed": 0.0,
+    "n": 300
+   },
+   "qwen-v1": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 155,
+     "only_old": 12,
+     "only_new": 10,
+     "neither": 123
+    },
+    "p_value": 0.831812,
+    "difference": -0.00666667,
+    "difference_low": -0.0367924,
+    "difference_high": 0.0231788,
+    "kappa_new": 0.328202,
+    "kappa_new_low": 0.262605,
+    "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 147,
+     "only_old": 20,
+     "only_new": 36,
+     "neither": 97
+    },
+    "p_value": 0.0440465,
+    "difference": 0.0533333,
+    "difference_low": 0.00664452,
+    "difference_high": 0.0977429,
     "kappa_new": 0.416236,
     "kappa_new_low": 0.337939,
     "changed": 0.0,
@@ -913,19 +1213,45 @@
     "kappa_new_low": 0.262605,
     "changed": 0.203333,
     "n": 300
+   },
+   "qwen-v2": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 36 pairs lost, 20 won (p = 0.044)"
+    ],
+    "table": {
+     "both": 147,
+     "only_old": 36,
+     "only_new": 20,
+     "neither": 97
+    },
+    "p_value": 0.0440465,
+    "difference": -0.0533333,
+    "difference_low": -0.0977429,
+    "difference_high": -0.00664452,
+    "kappa_new": 0.341541,
+    "kappa_new_low": 0.276446,
+    "changed": 0.23,
+    "n": 300
    }
   }
  },
  "incomplete": {
   "granite-v2 (padding)": "not run",
-  "qwen-v2": "no recorded verdict of qwen3.5:4b-q4_K_M with prompt v2: use `juge run` first"
+  "qwen-v2 (padding)": "not run"
  },
- "duplicate_lines_ignored": 261,
+ "duplicate_lines_ignored": 268,
  "reasons_effect": {
   "granite": {
    "only_old": 22,
    "only_new": 82,
    "p_value": 2.5683e-09
+  },
+  "qwen": {
+   "only_old": 27,
+   "only_new": 35,
+   "p_value": 0.374152
   }
  },
  "padding_example": {

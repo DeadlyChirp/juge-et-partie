@@ -37,7 +37,7 @@ export function gate(): HTMLElement {
     const row = (name: string, a: number, b: number) => h('tr', {}, h('th', { scope: 'row' }, name), h('td', {}, num(a)), h('td', {}, num(b)));
     sheet.replaceChildren(
       h('table', {},
-        h('caption', {}, say(`${num(g.n)} paires notées par des humains, jugées par les deux versions`, `${num(g.n)} pairs marked by people, judged by both versions`)),
+        h('caption', {}, say(`${num(g.n)} paires notées par des humains, jugées par les deux versions. Juste : même avis que les humains.`, `${num(g.n)} pairs marked by people, judged by both versions. Right: same opinion as people.`)),
         h('thead', {}, h('tr', {}, h('td'), h('th', { scope: 'col' }, say('nouveau juste', 'new is right')), h('th', { scope: 'col' }, say('nouveau faux', 'new is wrong')))),
         h('tbody', {}, row(say('ancien juste', 'old is right'), t.both, t.only_old), row(say('ancien faux', 'old is wrong'), t.only_new, t.neither))),
       h('div', { class: 'record-verdict' },

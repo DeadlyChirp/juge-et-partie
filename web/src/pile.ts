@@ -1,4 +1,4 @@
-import { allDuels, readable, version } from './data.ts';
+import { allDuels, readable, version, type Version } from './data.ts';
 import { deskIndex, deskVersion, layDown } from './desk.ts';
 import { h } from './dom.ts';
 import { num, pct, say } from './i18n.ts';
@@ -54,17 +54,23 @@ export function pile(): HTMLElement {
         h('small', {}, say(`${num(100 * changed.low)} à ${pct(changed.high)}`, `${num(100 * changed.low)} to ${pct(changed.high)}`))));
   });
 
-  const direct = version('granite-v1').swap!.changed;
-  const explains = version('granite-v2').swap!.changed;
-  const same = { v1: version('granite-v1').agreement.agree.rate, v2: version('granite-v2').agreement.agree.rate };
+  const [g1, g2, q1, q2] = ['granite-v1', 'granite-v2', 'qwen-v1', 'qwen-v2'].map((n) => version(n)) as [Version, Version, Version, Version];
+  const share = (v: Version): string => pct(v.swap!.changed.rate);
+  const same = (v: Version): string => pct(v.agreement.agree.rate);
+  const won = (v: Version, place: 'first' | 'second'): string => num(v.swap!.kinds[place]!);
   load();
   return h('section', { class: 'part' },
-    h('h2', {}, say('On lui demande de se justifier. C’est pire.', 'Asked to give its reasons, it gets worse.')),
-    h('p', { class: 'intro' }, say(
-      `Part des duels où le verdict dépend de l’ordre des copies. Granite passe de ${pct(direct.rate)} à ${pct(explains.rate)} quand la consigne lui demande d’écrire d’abord une ou deux phrases de justification. Les deux consignes lui disent pourtant que l’ordre ne doit pas compter. Son accord avec les humains, lui, bouge à peine (${pct(same.v1)}, puis ${pct(same.v2)}) : en ne regardant que lui, on ne verrait rien.`,
-      `Share of duels where the verdict depends on the order of the papers. Granite goes from ${pct(direct.rate)} to ${pct(explains.rate)} when the prompt asks for one or two sentences of reasons first. Both prompts tell it that the order must not matter. Its agreement with people hardly moves (${pct(same.v1)}, then ${pct(same.v2)}): looking only at that, you would see nothing.`)),
-    h('fieldset', { class: 'choices' }, h('legend', {}, say('Choisissez un juge (trait fin : intervalle à 95 %)', 'Pick a judge (thin line: 95% interval)')), ...rows),
-    h('p', { class: 'heap-help' }, say(`Voici ses ${num(explains.n)} duels. Touchez une petite copie pour la poser sur le bureau.`, `Here are its ${num(explains.n)} duels. Touch a small paper to put it on the desk.`)),
+    h('div', { class: 'split' },
+      h('div', {},
+        h('h2', {}, say('Lui demander de se justifier n’arrange rien', 'Asking for reasons does not help')),
+        h('p', { class: 'intro' }, say(
+          `Écrire une ou deux phrases avant de trancher : un conseil courant. Chez Granite, la part des duels où l’ordre décide passe de ${share(g1)} à ${share(g2)}. Son accord avec les humains bouge à peine (${same(g1)}, puis ${same(g2)}) : en ne regardant que lui, on ne verrait rien.`,
+          `Write one or two sentences before you decide: common advice. With Granite, the share of duels decided by the order goes from ${share(g1)} to ${share(g2)}. Its agreement with people hardly moves (${same(g1)}, then ${same(g2)}): looking only at that, you would see nothing.`))),
+      h('p', { class: 'intro' }, say(
+        `Chez Qwen, la part change peu (${share(q1)}, puis ${share(q2)}), mais la place préférée s’inverse : sans justification, la seconde gagne plus souvent les deux fois (${won(q1, 'second')} contre ${won(q1, 'first')}), avec, c’est la première (${won(q2, 'first')} contre ${won(q2, 'second')}). Les deux consignes disent pourtant que l’ordre ne doit pas compter.`,
+        `With Qwen the share changes little (${share(q1)}, then ${share(q2)}), but the favourite place flips: without reasons the second one wins both times more often (${won(q1, 'second')} against ${won(q1, 'first')}), with reasons it is the first (${won(q2, 'first')} against ${won(q2, 'second')}). Yet both prompts say that the order must not matter.`))),
+    h('fieldset', { class: 'choices' }, h('legend', {}, say('Part des duels où l’ordre décide. Choisissez un juge (trait fin : intervalle à 95 %).', 'Share of duels decided by the order. Pick a judge (thin line: 95% interval).')), ...rows),
+    h('p', { class: 'heap-help' }, say(`Voici ses ${num(g2.swap!.changed.n)} duels. Touchez une petite copie pour la poser sur le bureau.`, `Here are its ${num(g2.swap!.changed.n)} duels. Touch a small paper to put it on the desk.`)),
     heap);
 }
 

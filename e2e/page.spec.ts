@@ -22,12 +22,12 @@ for (const size of [{ width: 375, height: 812 }, { width: 1280, height: 800 }]) 
       const { a, b } = reveal.firstDuel;
       await expect(firstSheet(page)).toContainText(a.text);
       await expect(firstSheet(page).locator('.stamp-1')).toBeVisible();
-      await expect(page.locator('.yellow .stamp')).toHaveCount(0);
+      await expect(page.locator('.sheet.yellow .stamp')).toHaveCount(0);
 
       await page.locator('.swap').click();
       await expect(firstSheet(page)).toContainText(b.text);
       await expect(firstSheet(page).locator('.stamp-2')).toBeVisible();
-      await expect(page.locator('.white .stamp-1')).toBeVisible();
+      await expect(page.locator('.sheet.white .stamp-1')).toBeVisible();
       const { kinds, changed } = report.versions['granite-v2'].swap;
       await expect(page.locator('.finding-count')).toContainText(`Sur ${changed.n} duels`);
       await expect(page.locator('.finding-count')).toContainText(`dans ${kinds.first} cas`);
@@ -47,7 +47,7 @@ for (const size of [{ width: 375, height: 812 }, { width: 1280, height: 800 }]) 
 test('a paper can be dragged over the other', async ({ page }) => {
   await open(page);
   const from = (await firstSheet(page).boundingBox())!;
-  const to = (await page.locator('.yellow').boundingBox())!;
+  const to = (await page.locator('.sheet.yellow').boundingBox())!;
   await page.mouse.move(from.x + 200, from.y + 30);
   await page.mouse.down();
   await page.mouse.move(to.x + 100, to.y + 40, { steps: 8 });
@@ -59,7 +59,7 @@ test('an arrow key swaps the papers, and reduced motion gives the verdict at onc
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.yellow .stamp-2')).toBeVisible({ timeout: 300 });
+  await expect(page.locator('.sheet.yellow .stamp-2')).toBeVisible({ timeout: 300 });
 });
 
 test('a small paper from the heap comes to the desk with the verdict of the chosen judge', async ({ page }) => {
@@ -81,13 +81,16 @@ test('the ten pairs lead to a comparison with the experts', async ({ page }) => 
 test('the gate refuses the worse judge, and passes when the visitor lifts the thresholds that stop it', async ({ page }) => {
   await open(page);
   const record = page.locator('.record');
-  await page.locator('.controls select').first().selectOption('qwen-v1');
-  await page.locator('.controls select').nth(1).selectOption('qwen-v3');
-  await expect(record).toContainText('Admis');
-  await page.locator('.controls input').first().fill('0');
-  await page.locator('.controls select').nth(1).selectOption('granite-v1');
+  const [loss, order] = [page.locator('.controls input').first(), page.locator('.controls input').nth(1)];
   await expect(record).toContainText('Refusé');
   await expect(record).toContainText('code de sortie 1');
+  await loss.fill('0.2');
+  await expect(record).toContainText('Refusé');
+  await order.fill('1');
+  await expect(record).toContainText('Admis');
+  await expect(record).toContainText('code de sortie 0');
+  await page.locator('.controls select').first().selectOption('qwen-v1');
+  await expect(record).toContainText('Refusé');
 });
 
 test('English is one click away and is remembered', async ({ page }) => {
