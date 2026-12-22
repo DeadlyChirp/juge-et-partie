@@ -31,7 +31,7 @@ body {
   font: 400 1.0625rem/1.5 var(--ui);
   overflow-x: hidden;
 }
-main, .lang { font-stretch: 100%; }
+main { overflow-x: clip; } /* The pen and the stamp lie partly outside the screen. */
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -191,7 +191,7 @@ h2 { font-size: clamp(1.500rem, 6vw, 2.375rem); letter-spacing: -.015em; font-st
 .legend i { position: static; flex: none; width: 15px; height: 15px; translate: none; }
 .field { display: grid; gap: 4px; margin-top: 16px; font-weight: 700; font-size: .9375rem; }
 .field output { font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
-select { min-height: 48px; width: 100%; max-width: 380px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); font-weight: 500; font-size: 1rem; }
+select { min-height: 48px; width: 100%; max-width: 380px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); font-weight: 500; font-size: .9375rem; }
 input[type=range] { width: 100%; max-width: 380px; height: 44px; accent-color: var(--ink); }
 .plain { padding: 14px 16px 16px; background: var(--page); color: var(--writing); font: 500 1.0625rem/1.500 var(--text); white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 1px 1px #17322759, 0 7px 12px -5px #17322766; }
 
@@ -231,7 +231,7 @@ input[type=range] { width: 100%; max-width: 380px; height: 44px; accent-color: v
 /* ten pairs */
 .ten { margin-top: 20px; min-height: 340px; }
 .ten-head { font-size: 1.1875rem; }
-.ten [tabindex="-1"]:focus { outline: none; }
+main .ten [tabindex="-1"]:focus { outline: none; }
 .ten-question { margin-top: 4px; max-width: 80ch; color: var(--ink-soft); white-space: pre-line; }
 .ten-pair { display: grid; gap: 12px; margin-top: 14px; }
 .ten-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; max-width: 560px; }
@@ -315,12 +315,16 @@ footer p + p { margin-top: 8px; }
   .graph { padding: 24px 40px 14px; }
   .graph-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 6px 0; }
   .graph-axis { margin-left: 150px; }
-  .controls { grid-template-columns: 1fr 1fr; }
+  .controls { grid-template-columns: 1fr 1fr; align-items: end; }
   .record { display: grid; grid-template-columns: 1.100fr 1fr; gap: 40px; padding: 28px 32px 30px; }
   .record-verdict { margin-top: 0; }
 }
 @media (min-width: 1000px) {
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
+  .controls { grid-template-columns: 1.450fr 1.450fr 1fr 1fr; gap: 0 24px; }
+  .ten-result { align-items: start; }
+  .ten-result .button { margin-top: 20px; }
+  .ten-result .ten-table { margin-top: 0; }
   .split .padded-example, .split .field:first-child { margin-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

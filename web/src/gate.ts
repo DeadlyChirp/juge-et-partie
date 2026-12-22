@@ -55,15 +55,15 @@ export function gate(): HTMLElement {
     return h('label', { class: 'field' }, h('span', {}, text, ' ', out), h('input', { type: 'range', min: 0, max, step: 0.01, value: policy[key], onInput: move }));
   };
   draw();
-  return h('section', { class: 'part' }, h('div', { class: 'split' }, h('div', {},
+  return h('section', { class: 'part' }, 
     h('h2', {}, say('La barrière : ce nouveau juge peut-il remplacer l’ancien ?', 'The gate: may this new judge replace the old one?')),
     h('p', { class: 'intro' }, say(
       'Changer une consigne ou un modèle, c’est changer de juge. Les deux versions notent donc les mêmes copies. La mise en production s’arrête si la nouvelle est pire, ou si l’on ne peut pas le savoir. Bougez les seuils.',
-      'A new prompt or a new model makes a new judge. So both versions mark the same papers. The release stops if the new one is worse, or if nobody can tell. Move the thresholds.'))),
+      'A new prompt or a new model makes a new judge. So both versions mark the same papers. The release stops if the new one is worse, or if nobody can tell. Move the thresholds.')),
     h('div', { class: 'controls' },
       pick(say('Ancien', 'Old'), old, (v) => { old = v; }), pick(say('Nouveau', 'New'), next, (v) => { next = v; }),
       slider(say('Perte d’accord acceptée', 'Accepted loss of agreement'), 'max_loss', 0.2),
-      slider(say('Duels décidés par l’ordre, au plus', 'Duels decided by the order, at most'), 'max_changed', 1))),
+      slider(say('Duels décidés par l’ordre, au plus', 'Duels decided by the order, at most'), 'max_changed', 1)),
     sheet,
     h('p', { class: 'intro' }, say('Dans la CI, la même règle tourne sur les verdicts enregistrés, sans appeler de modèle. Sortie réelle de la commande, avec les seuils du dépôt :', 'In CI the same rule runs on the recorded verdicts, without calling a model. Real output of the command, with the thresholds of the repository:')),
     h('div', { class: 'runs' }, ...gateRuns.map((r) => h('details', {}, h('summary', {}, h('code', {}, r.command), ' ', h('span', {}, say(`code ${r.exit_code}`, `exit ${r.exit_code}`))), h('pre', { tabindex: 0 }, r.output)))));

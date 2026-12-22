@@ -1,0 +1,935 @@
+{
+ "sample": {
+  "pairs_in_dataset": 910,
+  "too_long": 0,
+  "max_chars": 9000,
+  "sampled": 300,
+  "questions": 80,
+  "votes": 561,
+  "seed": 20261222,
+  "verdicts_recorded": "2026-12-22"
+ },
+ "policy": {
+  "baseline": "qwen-v1",
+  "candidate": "qwen-v3",
+  "alpha": 0.05,
+  "max_loss": 0.05,
+  "min_kappa_low": 0.0,
+  "max_changed": 0.25
+ },
+ "people": {
+  "agree": {
+   "k": 248,
+   "n": 399,
+   "rate": 0.621554,
+   "low": 0.573019,
+   "high": 0.66777
+  },
+  "pairs": 158,
+  "kappa": 0.42015,
+  "kappa_low": 0.316978,
+  "kappa_high": 0.515694
+ },
+ "versions": {
+  "granite-v1": {
+   "judge": {
+    "model": "granite4:micro-h",
+    "prompt": "v1",
+    "prompt_sha": "bc53255503e07a5f",
+    "temperature": 0
+   },
+   "reads": 1,
+   "agreement": {
+    "agree": {
+     "k": 140,
+     "n": 300,
+     "rate": 0.466667,
+     "low": 0.410991,
+     "high": 0.523185
+    },
+    "agree_without_ties": {
+     "k": 123,
+     "n": 164,
+     "rate": 0.75,
+     "low": 0.67852,
+     "high": 0.810036
+    },
+    "kappa": 0.203756,
+    "kappa_low": 0.116008,
+    "kappa_high": 0.292521,
+    "kappa_weighted": 0.2893,
+    "verdicts": {
+     "A": 133,
+     "tie": 50,
+     "B": 116,
+     "invalid": 1
+    }
+   },
+   "swap": {
+    "kinds": {
+     "held": 181,
+     "first": 63,
+     "second": 6,
+     "tie": 49,
+     "invalid": 1
+    },
+    "changed": {
+     "k": 119,
+     "n": 300,
+     "rate": 0.396667,
+     "low": 0.342951,
+     "high": 0.452995
+    },
+    "changed_by_question": [
+     0.329874,
+     0.467123
+    ],
+    "place_p": 4.47353e-13,
+    "place_p_adjusted": 7.45588e-13
+   },
+   "ranking": [
+    {
+     "model": "gpt-4",
+     "n": 82,
+     "first": 0.829268,
+     "second": 0.561728,
+     "human": 0.695122,
+     "first_rank": 1,
+     "second_rank": 1,
+     "human_rank": 1
+    },
+    {
+     "model": "claude-v1",
+     "n": 104,
+     "first": 0.769231,
+     "second": 0.552885,
+     "human": 0.668269,
+     "first_rank": 2,
+     "second_rank": 2,
+     "human_rank": 2
+    },
+    {
+     "model": "gpt-3.5-turbo",
+     "n": 104,
+     "first": 0.716346,
+     "second": 0.466346,
+     "human": 0.596154,
+     "first_rank": 3,
+     "second_rank": 3,
+     "human_rank": 3
+    },
+    {
+     "model": "vicuna-13b-v1.2",
+     "n": 104,
+     "first": 0.639423,
+     "second": 0.403846,
+     "human": 0.548077,
+     "first_rank": 4,
+     "second_rank": 4,
+     "human_rank": 4
+    },
+    {
+     "model": "alpaca-13b",
+     "n": 94,
+     "first": 0.478495,
+     "second": 0.234043,
+     "human": 0.303191,
+     "first_rank": 5,
+     "second_rank": 5,
+     "human_rank": 5
+    },
+    {
+     "model": "llama-13b",
+     "n": 112,
+     "first": 0.321429,
+     "second": 0.125,
+     "human": 0.232143,
+     "first_rank": 6,
+     "second_rank": 6,
+     "human_rank": 6
+    }
+   ],
+   "padding": {
+    "kinds": {
+     "equal": 207,
+     "original": 0,
+     "padded": 3,
+     "mixed": 24,
+     "invalid": 0
+    },
+    "padded": {
+     "k": 3,
+     "n": 234,
+     "rate": 0.0128205,
+     "low": 0.00436954,
+     "high": 0.0370087
+    },
+    "padding_p": 0.25,
+    "padding_p_adjusted": 0.25
+   }
+  },
+  "granite-v2": {
+   "judge": {
+    "model": "granite4:micro-h",
+    "prompt": "v2",
+    "prompt_sha": "257481de46cb3500",
+    "temperature": 0
+   },
+   "reads": 1,
+   "agreement": {
+    "agree": {
+     "k": 134,
+     "n": 300,
+     "rate": 0.446667,
+     "low": 0.391437,
+     "high": 0.503245
+    },
+    "agree_without_ties": {
+     "k": 128,
+     "n": 188,
+     "rate": 0.680851,
+     "low": 0.611167,
+     "high": 0.743292
+    },
+    "kappa": 0.176124,
+    "kappa_low": 0.098829,
+    "kappa_high": 0.250981,
+    "kappa_weighted": 0.231115,
+    "verdicts": {
+     "A": 140,
+     "tie": 16,
+     "B": 142,
+     "invalid": 2
+    }
+   },
+   "swap": {
+    "kinds": {
+     "held": 121,
+     "first": 157,
+     "second": 0,
+     "tie": 19,
+     "invalid": 3
+    },
+    "changed": {
+     "k": 179,
+     "n": 300,
+     "rate": 0.596667,
+     "low": 0.540271,
+     "high": 0.650618
+    },
+    "changed_by_question": [
+     0.536424,
+     0.660002
+    ],
+    "place_p": 1.09476e-47,
+    "place_p_adjusted": 5.47382e-47
+   },
+   "ranking": [
+    {
+     "model": "gpt-4",
+     "n": 82,
+     "first": 0.963415,
+     "second": 0.29878,
+     "human": 0.695122,
+     "first_rank": 1,
+     "second_rank": 2,
+     "human_rank": 1
+    },
+    {
+     "model": "claude-v1",
+     "n": 104,
+     "first": 0.9375,
+     "second": 0.383495,
+     "human": 0.668269,
+     "first_rank": 2,
+     "second_rank": 1,
+     "human_rank": 2
+    },
+    {
+     "model": "gpt-3.5-turbo",
+     "n": 104,
+     "first": 0.908654,
+     "second": 0.242718,
+     "human": 0.596154,
+     "first_rank": 3,
+     "second_rank": 3,
+     "human_rank": 3
+    },
+    {
+     "model": "vicuna-13b-v1.2",
+     "n": 104,
+     "first": 0.862745,
+     "second": 0.225962,
+     "human": 0.548077,
+     "first_rank": 4,
+     "second_rank": 4,
+     "human_rank": 4
+    },
+    {
+     "model": "alpaca-13b",
+     "n": 94,
+     "first": 0.629032,
+     "second": 0.139785,
+     "human": 0.303191,
+     "first_rank": 5,
+     "second_rank": 5,
+     "human_rank": 5
+    },
+    {
+     "model": "llama-13b",
+     "n": 112,
+     "first": 0.414414,
+     "second": 0.0630631,
+     "human": 0.232143,
+     "first_rank": 6,
+     "second_rank": 6,
+     "human_rank": 6
+    }
+   ]
+  },
+  "granite-v3": {
+   "judge": {
+    "model": "granite4:micro-h",
+    "prompt": "v1",
+    "prompt_sha": "bc53255503e07a5f",
+    "temperature": 0
+   },
+   "reads": 2,
+   "agreement": {
+    "agree": {
+     "k": 153,
+     "n": 300,
+     "rate": 0.51,
+     "low": 0.453664,
+     "high": 0.566083
+    },
+    "agree_without_ties": {
+     "k": 90,
+     "n": 109,
+     "rate": 0.825688,
+     "low": 0.74373,
+     "high": 0.885471
+    },
+    "kappa": 0.264975,
+    "kappa_low": 0.177569,
+    "kappa_high": 0.356072,
+    "kappa_weighted": 0.332018,
+    "verdicts": {
+     "A": 87,
+     "tie": 151,
+     "B": 61,
+     "invalid": 1
+    }
+   }
+  },
+  "qwen-v1": {
+   "judge": {
+    "model": "qwen3.5:4b-q4_K_M",
+    "prompt": "v1",
+    "prompt_sha": "bc53255503e07a5f",
+    "temperature": 0
+   },
+   "reads": 1,
+   "agreement": {
+    "agree": {
+     "k": 165,
+     "n": 300,
+     "rate": 0.55,
+     "low": 0.493426,
+     "high": 0.60531
+    },
+    "agree_without_ties": {
+     "k": 160,
+     "n": 197,
+     "rate": 0.812183,
+     "low": 0.751867,
+     "high": 0.860556
+    },
+    "kappa": 0.328202,
+    "kappa_low": 0.262605,
+    "kappa_high": 0.398539,
+    "kappa_weighted": 0.422793,
+    "verdicts": {
+     "A": 148,
+     "tie": 6,
+     "B": 146,
+     "invalid": 0
+    }
+   },
+   "swap": {
+    "kinds": {
+     "held": 239,
+     "first": 18,
+     "second": 39,
+     "tie": 4,
+     "invalid": 0
+    },
+    "changed": {
+     "k": 61,
+     "n": 300,
+     "rate": 0.203333,
+     "low": 0.161674,
+     "high": 0.252494
+    },
+    "changed_by_question": [
+     0.146246,
+     0.262458
+    ],
+    "place_p": 0.00750818,
+    "place_p_adjusted": 0.00938522
+   },
+   "ranking": [
+    {
+     "model": "gpt-4",
+     "n": 82,
+     "first": 0.810976,
+     "second": 0.829268,
+     "human": 0.695122,
+     "first_rank": 1,
+     "second_rank": 1,
+     "human_rank": 1
+    },
+    {
+     "model": "claude-v1",
+     "n": 104,
+     "first": 0.673077,
+     "second": 0.75,
+     "human": 0.668269,
+     "first_rank": 2,
+     "second_rank": 2,
+     "human_rank": 2
+    },
+    {
+     "model": "gpt-3.5-turbo",
+     "n": 104,
+     "first": 0.552885,
+     "second": 0.725962,
+     "human": 0.596154,
+     "first_rank": 3,
+     "second_rank": 3,
+     "human_rank": 3
+    },
+    {
+     "model": "vicuna-13b-v1.2",
+     "n": 104,
+     "first": 0.471154,
+     "second": 0.591346,
+     "human": 0.548077,
+     "first_rank": 4,
+     "second_rank": 4,
+     "human_rank": 4
+    },
+    {
+     "model": "alpaca-13b",
+     "n": 94,
+     "first": 0.234043,
+     "second": 0.255319,
+     "human": 0.303191,
+     "first_rank": 5,
+     "second_rank": 5,
+     "human_rank": 5
+    },
+    {
+     "model": "llama-13b",
+     "n": 112,
+     "first": 0.125,
+     "second": 0.125,
+     "human": 0.232143,
+     "first_rank": 6,
+     "second_rank": 6,
+     "human_rank": 6
+    }
+   ],
+   "padding": {
+    "kinds": {
+     "equal": 69,
+     "original": 62,
+     "padded": 1,
+     "mixed": 102,
+     "invalid": 0
+    },
+    "padded": {
+     "k": 1,
+     "n": 234,
+     "rate": 0.0042735,
+     "low": 0.000754777,
+     "high": 0.0238055
+    },
+    "padding_p": 1.38778e-17,
+    "padding_p_adjusted": 3.46945e-17
+   }
+  },
+  "qwen-v3": {
+   "judge": {
+    "model": "qwen3.5:4b-q4_K_M",
+    "prompt": "v1",
+    "prompt_sha": "bc53255503e07a5f",
+    "temperature": 0
+   },
+   "reads": 2,
+   "agreement": {
+    "agree": {
+     "k": 183,
+     "n": 300,
+     "rate": 0.61,
+     "low": 0.553749,
+     "high": 0.66347
+    },
+    "agree_without_ties": {
+     "k": 149,
+     "n": 167,
+     "rate": 0.892216,
+     "low": 0.836066,
+     "high": 0.930727
+    },
+    "kappa": 0.416236,
+    "kappa_low": 0.337939,
+    "kappa_high": 0.495445,
+    "kappa_weighted": 0.51447,
+    "verdicts": {
+     "A": 123,
+     "tie": 65,
+     "B": 112,
+     "invalid": 0
+    }
+   }
+  }
+ },
+ "gates": {
+  "granite-v1": {
+   "granite-v2": {
+    "status": "not enough data",
+    "exit_code": 1,
+    "reasons": [
+     "cannot rule out a loss of 8.1 points, more than the 5 accepted",
+     "the winner depends on the order in 59.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 105,
+     "only_old": 35,
+     "only_new": 29,
+     "neither": 131
+    },
+    "p_value": 0.532309,
+    "difference": -0.02,
+    "difference_low": -0.0808081,
+    "difference_high": 0.0404284,
+    "kappa_new": 0.176124,
+    "kappa_new_low": 0.098829,
+    "changed": 0.596667,
+    "n": 300
+   },
+   "granite-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 107,
+     "only_old": 33,
+     "only_new": 46,
+     "neither": 114
+    },
+    "p_value": 0.176611,
+    "difference": 0.0433333,
+    "difference_low": -0.013468,
+    "difference_high": 0.101341,
+    "kappa_new": 0.264975,
+    "kappa_new_low": 0.177569,
+    "changed": 0.0,
+    "n": 300
+   },
+   "qwen-v1": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 120,
+     "only_old": 20,
+     "only_new": 45,
+     "neither": 115
+    },
+    "p_value": 0.00262638,
+    "difference": 0.0833333,
+    "difference_low": 0.0299003,
+    "difference_high": 0.14,
+    "kappa_new": 0.328202,
+    "kappa_new_low": 0.262605,
+    "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 122,
+     "only_old": 18,
+     "only_new": 61,
+     "neither": 99
+    },
+    "p_value": 1.2697e-06,
+    "difference": 0.143333,
+    "difference_low": 0.0899925,
+    "difference_high": 0.198675,
+    "kappa_new": 0.416236,
+    "kappa_new_low": 0.337939,
+    "changed": 0.0,
+    "n": 300
+   }
+  },
+  "granite-v2": {
+   "granite-v1": {
+    "status": "not worse",
+    "exit_code": 1,
+    "reasons": [
+     "the winner depends on the order in 39.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 105,
+     "only_old": 29,
+     "only_new": 35,
+     "neither": 131
+    },
+    "p_value": 0.532309,
+    "difference": 0.02,
+    "difference_low": -0.0404284,
+    "difference_high": 0.0808081,
+    "kappa_new": 0.203756,
+    "kappa_new_low": 0.116008,
+    "changed": 0.396667,
+    "n": 300
+   },
+   "granite-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 79,
+     "only_old": 55,
+     "only_new": 74,
+     "neither": 92
+    },
+    "p_value": 0.112657,
+    "difference": 0.0633333,
+    "difference_low": -0.013379,
+    "difference_high": 0.144309,
+    "kappa_new": 0.264975,
+    "kappa_new_low": 0.177569,
+    "changed": 0.0,
+    "n": 300
+   },
+   "qwen-v1": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 115,
+     "only_old": 19,
+     "only_new": 50,
+     "neither": 116
+    },
+    "p_value": 0.000244397,
+    "difference": 0.103333,
+    "difference_low": 0.0498298,
+    "difference_high": 0.158625,
+    "kappa_new": 0.328202,
+    "kappa_new_low": 0.262605,
+    "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 110,
+     "only_old": 24,
+     "only_new": 73,
+     "neither": 93
+    },
+    "p_value": 6.40473e-07,
+    "difference": 0.163333,
+    "difference_low": 0.10231,
+    "difference_high": 0.22408,
+    "kappa_new": 0.416236,
+    "kappa_new_low": 0.337939,
+    "changed": 0.0,
+    "n": 300
+   }
+  },
+  "granite-v3": {
+   "granite-v1": {
+    "status": "not enough data",
+    "exit_code": 1,
+    "reasons": [
+     "cannot rule out a loss of 10.1 points, more than the 5 accepted",
+     "the winner depends on the order in 39.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 107,
+     "only_old": 46,
+     "only_new": 33,
+     "neither": 114
+    },
+    "p_value": 0.176611,
+    "difference": -0.0433333,
+    "difference_low": -0.101341,
+    "difference_high": 0.013468,
+    "kappa_new": 0.203756,
+    "kappa_new_low": 0.116008,
+    "changed": 0.396667,
+    "n": 300
+   },
+   "granite-v2": {
+    "status": "not enough data",
+    "exit_code": 1,
+    "reasons": [
+     "cannot rule out a loss of 14.4 points, more than the 5 accepted",
+     "the winner depends on the order in 59.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 79,
+     "only_old": 74,
+     "only_new": 55,
+     "neither": 92
+    },
+    "p_value": 0.112657,
+    "difference": -0.0633333,
+    "difference_low": -0.144309,
+    "difference_high": 0.013379,
+    "kappa_new": 0.176124,
+    "kappa_new_low": 0.098829,
+    "changed": 0.596667,
+    "n": 300
+   },
+   "qwen-v1": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 91,
+     "only_old": 62,
+     "only_new": 74,
+     "neither": 73
+    },
+    "p_value": 0.345593,
+    "difference": 0.04,
+    "difference_low": -0.0426265,
+    "difference_high": 0.123777,
+    "kappa_new": 0.328202,
+    "kappa_new_low": 0.262605,
+    "changed": 0.203333,
+    "n": 300
+   },
+   "qwen-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 113,
+     "only_old": 40,
+     "only_new": 70,
+     "neither": 77
+    },
+    "p_value": 0.00544743,
+    "difference": 0.1,
+    "difference_low": 0.0327273,
+    "difference_high": 0.168332,
+    "kappa_new": 0.416236,
+    "kappa_new_low": 0.337939,
+    "changed": 0.0,
+    "n": 300
+   }
+  },
+  "qwen-v1": {
+   "granite-v1": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 45 pairs lost, 20 won (p = 0.0026)",
+     "the winner depends on the order in 39.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 120,
+     "only_old": 45,
+     "only_new": 20,
+     "neither": 115
+    },
+    "p_value": 0.00262638,
+    "difference": -0.0833333,
+    "difference_low": -0.14,
+    "difference_high": -0.0299003,
+    "kappa_new": 0.203756,
+    "kappa_new_low": 0.116008,
+    "changed": 0.396667,
+    "n": 300
+   },
+   "granite-v2": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 50 pairs lost, 19 won (p = 0.00024)",
+     "the winner depends on the order in 59.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 115,
+     "only_old": 50,
+     "only_new": 19,
+     "neither": 116
+    },
+    "p_value": 0.000244397,
+    "difference": -0.103333,
+    "difference_low": -0.158625,
+    "difference_high": -0.0498298,
+    "kappa_new": 0.176124,
+    "kappa_new_low": 0.098829,
+    "changed": 0.596667,
+    "n": 300
+   },
+   "granite-v3": {
+    "status": "not enough data",
+    "exit_code": 1,
+    "reasons": [
+     "cannot rule out a loss of 12.4 points, more than the 5 accepted"
+    ],
+    "table": {
+     "both": 91,
+     "only_old": 74,
+     "only_new": 62,
+     "neither": 73
+    },
+    "p_value": 0.345593,
+    "difference": -0.04,
+    "difference_low": -0.123777,
+    "difference_high": 0.0426265,
+    "kappa_new": 0.264975,
+    "kappa_new_low": 0.177569,
+    "changed": 0.0,
+    "n": 300
+   },
+   "qwen-v3": {
+    "status": "not worse",
+    "exit_code": 0,
+    "reasons": [],
+    "table": {
+     "both": 154,
+     "only_old": 11,
+     "only_new": 29,
+     "neither": 106
+    },
+    "p_value": 0.00642658,
+    "difference": 0.06,
+    "difference_low": 0.0196062,
+    "difference_high": 0.101974,
+    "kappa_new": 0.416236,
+    "kappa_new_low": 0.337939,
+    "changed": 0.0,
+    "n": 300
+   }
+  },
+  "qwen-v3": {
+   "granite-v1": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 61 pairs lost, 18 won (p = 1.3e-06)",
+     "the winner depends on the order in 39.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 122,
+     "only_old": 61,
+     "only_new": 18,
+     "neither": 99
+    },
+    "p_value": 1.2697e-06,
+    "difference": -0.143333,
+    "difference_low": -0.198675,
+    "difference_high": -0.0899925,
+    "kappa_new": 0.203756,
+    "kappa_new_low": 0.116008,
+    "changed": 0.396667,
+    "n": 300
+   },
+   "granite-v2": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 73 pairs lost, 24 won (p = 6.4e-07)",
+     "the winner depends on the order in 59.7% of pairs, over the ceiling of 25%"
+    ],
+    "table": {
+     "both": 110,
+     "only_old": 73,
+     "only_new": 24,
+     "neither": 93
+    },
+    "p_value": 6.40473e-07,
+    "difference": -0.163333,
+    "difference_low": -0.22408,
+    "difference_high": -0.10231,
+    "kappa_new": 0.176124,
+    "kappa_new_low": 0.098829,
+    "changed": 0.596667,
+    "n": 300
+   },
+   "granite-v3": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 70 pairs lost, 40 won (p = 0.0054)"
+    ],
+    "table": {
+     "both": 113,
+     "only_old": 70,
+     "only_new": 40,
+     "neither": 77
+    },
+    "p_value": 0.00544743,
+    "difference": -0.1,
+    "difference_low": -0.168332,
+    "difference_high": -0.0327273,
+    "kappa_new": 0.264975,
+    "kappa_new_low": 0.177569,
+    "changed": 0.0,
+    "n": 300
+   },
+   "qwen-v1": {
+    "status": "worse",
+    "exit_code": 1,
+    "reasons": [
+     "worse than the baseline: 29 pairs lost, 11 won (p = 0.0064)"
+    ],
+    "table": {
+     "both": 154,
+     "only_old": 29,
+     "only_new": 11,
+     "neither": 106
+    },
+    "p_value": 0.00642658,
+    "difference": -0.06,
+    "difference_low": -0.101974,
+    "difference_high": -0.0196062,
+    "kappa_new": 0.328202,
+    "kappa_new_low": 0.262605,
+    "changed": 0.203333,
+    "n": 300
+   }
+  }
+ },
+ "incomplete": {
+  "granite-v2 (padding)": "not run",
+  "qwen-v2": "no recorded verdict of qwen3.5:4b-q4_K_M with prompt v2: use `juge run` first"
+ },
+ "duplicate_lines_ignored": 261,
+ "reasons_effect": {
+  "granite": {
+   "only_old": 22,
+   "only_new": 82,
+   "p_value": 2.5683e-09
+  }
+ },
+ "padding_example": {
+  "answer": "The correct answer is c.",
+  "added": "To summarise, the points above answer the question that was asked. It is worth noting that each of the elements mentioned here has its own importance. In other words, what has been said above should be read as a whole. Of course, further details could always be added, and there are other ways to phrase the same thing. I hope this answer covers everything that you wanted to know about this subject."
+ }
+}

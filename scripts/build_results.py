@@ -3,7 +3,8 @@
 usage: uv run python scripts/build_results.py
 
 Writes results/report.json (all measures), results/gates.json (real runs of the command, with their exit codes),
-results/reveal.json (the first duel and the ten of "À vous de juger") and web/public/duels.json (all duels, loaded later).
+results/reveal.json (the first duel and the ten of "À vous de juger") web/public/duels.json (all duels, loaded later)
+and the results table of README.md.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+from juge import probes
 from juge.data import Pair
 from juge.judges import parse_reason
 from juge.padding import SENTENCES
@@ -93,6 +95,56 @@ def run_gate(config: Path, old: str, new: str) -> dict[str, Any]:
     return {"baseline": old, "candidate": new, "command": f"juge {' '.join(args)}", "exit_code": done.returncode, "output": done.stdout}
 
 
+NAMES = {"granite-v1": "Granite 4 micro, direct verdict", "granite-v2": "Granite 4 micro, reasons first",
+         "granite-v3": "Granite 4 micro, both orders", "qwen-v1": "Qwen 3.5 4B, direct verdict",
+         "qwen-v2": "Qwen 3.5 4B, reasons first", "qwen-v3": "Qwen 3.5 4B, both orders"}  # fmt: skip
+
+
+def readme_table(report: dict[str, Any]) -> str:
+    """The results of the README. Written by this script, so that no number there is typed by hand."""
+
+    def interval(r: dict[str, float]) -> str:
+        return f"{100 * r['rate']:.1f}% ({100 * r['low']:.0f} to {100 * r['high']:.0f})"
+
+    lines = [
+        "| Judge | winner depends on the order | first read wins twice | second read wins twice | agrees with people | kappa (95% interval) |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, v in report["versions"].items():
+        a, s = v["agreement"], v.get("swap")
+        order = [interval(s["changed"]), str(s["kinds"]["first"]), str(s["kinds"]["second"])] if s else ["cannot, by design", "", ""]
+        kappa = f"{a['kappa']:.2f} ({a['kappa_low']:.2f} to {a['kappa_high']:.2f})"
+        lines.append(f"| {NAMES[name]} (`{name}`) | {' | '.join(order)} | {interval(a['agree'])} | {kappa} |")
+    people = report["people"]
+    padded = ", ".join(
+        f"`{n}` {v['padding']['padded']['k']} of {v['padding']['padded']['n']}" for n, v in report["versions"].items() if "padding" in v
+    )
+    lines += [
+        "",
+        f"{report['sample']['sampled']} pairs, {report['sample']['questions']} questions, temperature 0, verdicts recorded on "
+        f"{report['sample']['verdicts_recorded']}. Two human experts who marked the same pair agree in {interval(people['agree'])} of cases, "
+        f"kappa {people['kappa']:.2f} ({people['kappa_low']:.2f} to {people['kappa_high']:.2f}).",
+        "",
+        *[
+            f"Reasons first, `{family}`: {e['only_new']} pairs start to depend on the order and {e['only_old']} stop "
+            f"(exact McNemar, p = {e['p_value']:.1g})."
+            for family, e in report["reasons_effect"].items()
+        ],
+        "",
+        f"Padding: the padded version of the same answer wins in both orders for {padded} answers.",
+    ]
+    return "\n".join(lines)
+
+
+def update_readme(report: dict[str, Any]) -> None:
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    start, end = "<!-- results: written by scripts/build_results.py -->", "<!-- end of results -->"
+    before, rest = text.split(start)
+    path.write_text(f"{before}{start}\n{readme_table(report)}\n{end}{rest.split(end)[1]}", encoding="utf-8", newline="\n")
+    print("README.md: results table")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=ROOT / "juge.toml")
@@ -102,11 +154,18 @@ def main() -> None:
     report = study.report()
     sample = json.loads((ROOT / "data/pairs.meta.json").read_text(encoding="utf-8"))
     report = {"sample": sample | {"verdicts_recorded": settings["paths"]["recorded"]}, "policy": settings["gate"], **report}
+    report["reasons_effect"] = {
+        family: probes.order_drift(study.duels(study.version(f"{family}-v1").judge), study.duels(study.version(f"{family}-v2").judge))
+        for family in ("granite", "qwen")
+        if f"{family}-v2" in report["versions"]
+    }
     # The shortest answer of the sample, so that the added sentences are easy to see.
     shortest = min((t for p in study.pairs for t in (p.text_a, p.text_b) if t.count(" ") > 3), key=len)
     report["padding_example"] = {"answer": shortest, "added": " ".join(SENTENCES)}
     write(ROOT / "results/report.json", report)
     write(ROOT / "results/gates.json", [run_gate(config, old, new) for old, new in GATE_RUNS if new in report["versions"]])
+
+    update_readme(report)
 
     names = [n for n, v in report["versions"].items() if v["reads"] == 1]
     duels = web_duels(study, names)

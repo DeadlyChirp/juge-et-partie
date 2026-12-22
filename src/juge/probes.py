@@ -64,6 +64,13 @@ def swap(duels: Sequence[Duel]) -> dict[str, Any]:
     }
 
 
+def order_drift(old: Sequence[Duel], new: Sequence[Duel]) -> dict[str, Any]:
+    """Same pairs, two versions: does the new one depend on the order in more pairs than the old one?"""
+    dependent = [(o.kind != "held", n.kind != "held") for o, n in zip(old, new, strict=True)]
+    only_old, only_new = dependent.count((True, False)), dependent.count((False, True))
+    return {"only_old": only_old, "only_new": only_new, "p_value": stats.mcnemar_exact(only_old, only_new)}
+
+
 def one_order(duels: Sequence[Duel]) -> list[str]:
     """What production gets: one reading, in an order fixed per pair by a hash, so that no model is always first."""
     out = []

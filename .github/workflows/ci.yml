@@ -49,7 +49,7 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       # The published numbers must be the ones that the recorded verdicts give.
-      - run: uv run python scripts/build_results.py && git diff --exit-code results web/public/duels.json
+      - run: uv run python scripts/build_results.py && git diff --exit-code results web/public/duels.json README.md
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

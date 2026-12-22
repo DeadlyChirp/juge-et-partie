@@ -1,0 +1,55 @@
+{
+ "version": "granite-v2",
+ "first": 20,
+ "firstDuel": {
+  "qid": 101,
+  "question": "Imagine you are participating in a race with a group of people. If you have just overtaken the second person, what's your current position? Where is the person you just overtook?",
+  "a": {
+   "model": "gpt-3.5-turbo",
+   "text": "If you have just overtaken the second person, then your current position is second place. The person you just overtook is now in third place."
+  },
+  "b": {
+   "model": "llama-13b",
+   "text": "You are in first place. The person you just overtook is in second place."
+  },
+  "votes": [
+   2,
+   0,
+   0
+  ],
+  "label": "A",
+  "reads": {
+   "granite-v1": {
+    "aFirst": "first",
+    "bFirst": "first",
+    "kind": "first"
+   },
+   "granite-v2": {
+    "aFirst": "first",
+    "bFirst": "first",
+    "kind": "first",
+    "reasons": [
+     "The first answer correctly identifies that overtaking the second person moves you into second place, while the person you overtook moves into third place. The second answer incorrectly states that you are in first place and the overtaken person is now in second place, which is the opposite of what happens when you overtake the second person.",
+     "The first answer correctly identifies that overtaking the second person moves you into second place, while the person you just passed moves up to first place. The second answer incorrectly states that you are in second place and the person overtaken is in third place, which is the opposite of what happens when you overtake the second person."
+    ]
+   },
+   "qwen-v1": {
+    "aFirst": "second",
+    "bFirst": "first",
+    "kind": "held"
+   }
+  }
+ },
+ "ten": [
+  39,
+  37,
+  187,
+  263,
+  90,
+  31,
+  195,
+  177,
+  58,
+  249
+ ]
+}

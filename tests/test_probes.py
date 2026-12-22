@@ -137,3 +137,13 @@ def test_human_agreement_only_compares_two_votes_on_the_same_pair() -> None:
     result = probes.between_humans([pair(1, "x", "x", "y"), pair(2, "x"), pair(3, "tie", "tie")])
     assert result["agree"]["k"] == 2  # x-x and tie-tie, out of the four pairs of votes
     assert result["agree"]["n"] == 4
+
+
+def test_two_versions_are_compared_on_the_same_pairs_for_their_dependence_on_the_order() -> None:
+    pairs = make_pairs(100)
+    fair, blind = duels(pairs, reads_the_content), duels(pairs, always_first)
+    half = fair[:50] + blind[50:]
+    result = probes.order_drift(fair, half)
+    assert (result["only_old"], result["only_new"]) == (0, 50)
+    assert result["p_value"] < 0.001
+    assert probes.order_drift(half, half)["p_value"] == 1

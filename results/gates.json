@@ -1,0 +1,16 @@
+[
+ {
+  "baseline": "granite-v1",
+  "candidate": "granite-v2",
+  "command": "juge gate --baseline granite-v1 --candidate granite-v2",
+  "exit_code": 1,
+  "output": "## Judge gate: REFUSED\n\nBaseline `granite-v1`, candidate `granite-v2`, 300 pairs labelled by people.\n\n| | candidate right | candidate wrong |\n|---|---:|---:|\n| **baseline right** | 105 | 35 |\n| **baseline wrong** | 29 | 131 |\n\n- agreement with people: -2.0 points, 95% interval -8.1 to +4.0 (accepted loss: 5)\n- exact McNemar test: p = 0.532 (alpha 0.05)\n- kappa with people: 0.18, lower bound 0.10 (floor 0.00)\n- winner depends on the order: 59.7% of pairs (ceiling 25%)\n- finding: not enough data\n\nRefused because cannot rule out a loss of 8.1 points, more than the 5 accepted.\nRefused because the winner depends on the order in 59.7% of pairs, over the ceiling of 25%.\n"
+ },
+ {
+  "baseline": "qwen-v1",
+  "candidate": "qwen-v3",
+  "command": "juge gate --baseline qwen-v1 --candidate qwen-v3",
+  "exit_code": 0,
+  "output": "## Judge gate: ACCEPTED\n\nBaseline `qwen-v1`, candidate `qwen-v3`, 300 pairs labelled by people.\n\n| | candidate right | candidate wrong |\n|---|---:|---:|\n| **baseline right** | 154 | 11 |\n| **baseline wrong** | 29 | 106 |\n\n- agreement with people: +6.0 points, 95% interval +2.0 to +10.2 (accepted loss: 5)\n- exact McNemar test: p = 0.00643 (alpha 0.05)\n- kappa with people: 0.42, lower bound 0.34 (floor 0.00)\n- winner depends on the order: 0.0% of pairs (ceiling 25%)\n- finding: not worse\n"
+ }
+]

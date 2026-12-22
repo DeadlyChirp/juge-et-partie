@@ -56,12 +56,13 @@ export function pile(): HTMLElement {
 
   const direct = version('granite-v1').swap!.changed;
   const explains = version('granite-v2').swap!.changed;
+  const same = { v1: version('granite-v1').agreement.agree.rate, v2: version('granite-v2').agreement.agree.rate };
   load();
   return h('section', { class: 'part' },
     h('h2', {}, say('On lui demande de se justifier. C’est pire.', 'Asked to give its reasons, it gets worse.')),
     h('p', { class: 'intro' }, say(
-      `Part des duels où le verdict dépend de l’ordre des copies. Granite passe de ${pct(direct.rate)} à ${pct(explains.rate)} quand la consigne lui demande d’écrire d’abord une ou deux phrases de justification. Les deux consignes lui disent pourtant que l’ordre ne doit pas compter.`,
-      `Share of duels where the verdict depends on the order of the papers. Granite goes from ${pct(direct.rate)} to ${pct(explains.rate)} when the prompt asks for one or two sentences of reasons first. Both prompts tell it that the order must not matter.`)),
+      `Part des duels où le verdict dépend de l’ordre des copies. Granite passe de ${pct(direct.rate)} à ${pct(explains.rate)} quand la consigne lui demande d’écrire d’abord une ou deux phrases de justification. Les deux consignes lui disent pourtant que l’ordre ne doit pas compter. Son accord avec les humains, lui, bouge à peine (${pct(same.v1)}, puis ${pct(same.v2)}) : en ne regardant que lui, on ne verrait rien.`,
+      `Share of duels where the verdict depends on the order of the papers. Granite goes from ${pct(direct.rate)} to ${pct(explains.rate)} when the prompt asks for one or two sentences of reasons first. Both prompts tell it that the order must not matter. Its agreement with people hardly moves (${pct(same.v1)}, then ${pct(same.v2)}): looking only at that, you would see nothing.`)),
     h('fieldset', { class: 'choices' }, h('legend', {}, say('Choisissez un juge (trait fin : intervalle à 95 %)', 'Pick a judge (thin line: 95% interval)')), ...rows),
     h('p', { class: 'heap-help' }, say(`Voici ses ${num(explains.n)} duels. Touchez une petite copie pour la poser sur le bureau.`, `Here are its ${num(explains.n)} duels. Touch a small paper to put it on the desk.`)),
     heap);

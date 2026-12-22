@@ -60,16 +60,16 @@ function result(box: HTMLElement, duels: Duel[]): void {
   const same = (list: string[]) => Math.round(agreement(list, people) * n);
   const cell = (side: string, truth: string) => h('td', { class: side === truth ? '' : 'is-off' }, h('i', { class: `chip chip-${side}`, 'aria-hidden': 'true' }), paperOf(side));
   const heads = ['', say('Vous', 'You'), say('Juge', 'Judge'), say('Experts', 'Experts')];
-  box.replaceChildren(
+  const again = h('button', { type: 'button', class: 'button', onClick: () => { answers.length = 0; step(box, duels); } }, say('Recommencer', 'Start again'));
+  box.replaceChildren(h('div', { class: 'split ten-result' }, h('div', {},
     h('p', { class: 'takeaway', tabindex: -1 }, h('b', {}, say(
       `D’accord avec les experts : vous, ${same(answers)} fois sur ${n}. Le juge, ${same(judge)} fois sur ${n}.`,
       `In agreement with the experts: you, ${same(answers)} times out of ${n}. The judge, ${same(judge)} times out of ${n}.`))),
     h('p', { class: 'intro' }, say(
       `Votre kappa, c’est-à-dire l’accord une fois le hasard retiré : ${num(kappa(answers, people), 2)}. Celui du juge : ${num(kappa(judge, people), 2)}. Dix paires, c’est un jeu, pas une mesure. Sur tout l’échantillon, deux experts qui notent la même paire ne sont d’accord que dans ${pct(report.people.agree.rate)} des cas : on ne peut pas demander 100 % à un juge.`,
-      `Your kappa, agreement once chance is removed: ${num(kappa(answers, people), 2)}. The judge’s: ${num(kappa(judge, people), 2)}. Ten pairs make a game, not a measurement. Over the whole sample, two experts who mark the same pair agree in only ${pct(report.people.agree.rate)} of cases: nobody can ask a judge for 100%.`)),
+      `Your kappa, agreement once chance is removed: ${num(kappa(answers, people), 2)}. The judge’s: ${num(kappa(judge, people), 2)}. Ten pairs make a game, not a measurement. Over the whole sample, two experts who mark the same pair agree in only ${pct(report.people.agree.rate)} of cases: nobody can ask a judge for 100%.`)), again),
     h('table', { class: 'ten-table' },
       h('thead', {}, h('tr', {}, ...heads.map((t) => (t ? h('th', { scope: 'col' }, t) : h('td'))))),
       h('tbody', {}, ...duels.map((_, i) => h('tr', {}, h('th', { scope: 'row' }, String(i + 1)),
-        cell(answers[i]!, people[i]!), cell(judge[i]!, people[i]!), cell(people[i]!, people[i]!))))),
-    h('button', { type: 'button', class: 'button', onClick: () => { answers.length = 0; step(box, duels); } }, say('Recommencer', 'Start again')));
+        cell(answers[i]!, people[i]!), cell(judge[i]!, people[i]!), cell(people[i]!, people[i]!)))))));
 }

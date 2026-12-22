@@ -21,7 +21,7 @@ export const typo = (s: string): string =>
 export const say = (fr: string, en: string): string => (lang === 'fr' ? typo(fr) : en);
 
 export function num(x: number, digits = 0): string {
-  return x.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return x.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace('-', '−');
 }
 
 export const pct = (x: number, digits = 0): string => (lang === 'fr' ? `${num(100 * x, digits)}\u00a0%` : `${num(100 * x, digits)}%`);
