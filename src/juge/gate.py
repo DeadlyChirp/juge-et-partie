@@ -5,8 +5,6 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
-import numpy as np
-
 from juge import stats
 
 Status = Literal["worse", "not worse", "not enough data"]

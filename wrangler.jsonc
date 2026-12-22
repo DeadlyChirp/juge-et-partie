@@ -4,5 +4,5 @@
   "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
   "compatibility_date": "2026-12-01",
   // Static page only: no Worker code, nothing to bill, nothing to attack.
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist" }
 }

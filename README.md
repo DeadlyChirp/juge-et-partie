@@ -99,7 +99,7 @@ Exit code 0 means accepted, 1 refused, 2 wrong configuration or missing verdicts
 - **An unreadable answer is a verdict.** It has its own class, counts as a disagreement, and is never dropped.
 - **Intervals redraw questions, not pairs.** Pairs that share a question are not independent. The Wilson intervals of simple rates do not have this correction; for the order swap the corrected interval is in `report.json` as `changed_by_question`, and it is a little wider.
 - **One reading, in an order fixed by a hash,** is what we compare with people, because that is what production gets. Reading both orders is a separate version (`v3`).
-- **No pandas, no scikit-learn at run time.** The statistics take about 100 lines. Tests compare them with scikit-learn and statsmodels.
+- **No pandas, no scikit-learn at run time.** The statistics take fewer than 100 lines. Tests compare them with scikit-learn and statsmodels.
 
 ## Limits
 

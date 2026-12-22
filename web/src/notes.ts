@@ -15,7 +15,7 @@ export function notes(): HTMLElement {
       h('li', {}, say(
         `L’avis humain est la majorité de ${num(sample.votes)} votes d’experts, souvent un seul par paire. Deux experts sont d’accord dans ${pct(people.agree.rate)} des cas (kappa ${num(people.kappa, 2)}).`,
         `The human opinion is the majority of ${num(sample.votes)} expert votes, often a single one per pair. Two experts agree in ${pct(people.agree.rate)} of cases (kappa ${num(people.kappa, 2)}).`)),
-      h('li', {}, say('Les seuils de la barrière sont un choix d’équipe, pas une vérité statistique.', 'The thresholds of the gate are a team decision, not a statistical truth.')),
+      h('li', {}, say('Les seuils de la barrière sont choisis à la main. Ce n’est pas une vérité statistique.', 'The thresholds of the gate are chosen by hand. They are not a statistical truth.')),
       h('li', {}, say('Des outils libres mesurent déjà ces biais, comme judgekit et judgecal. Ce projet y ajoute la comparaison de deux versions, paire par paire, branchée sur la CI, et cette page où l’on provoque le biais à la main.', 'Open tools such as judgekit and judgecal already measure these biases. This project adds the comparison of two versions, pair by pair, wired to CI, and this page where you trigger the bias by hand.'))),
     h('footer', {},
       h('p', {}, say('Copies et votes : ', 'Papers and votes: '), link('https://huggingface.co/datasets/lmsys/mt_bench_human_judgments', 'MT-Bench human judgments'), ', LMSYS, ', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), say('. Un échantillon, textes non modifiés.', '. A sample, texts unmodified.')),

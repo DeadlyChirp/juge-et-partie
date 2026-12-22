@@ -135,7 +135,7 @@ h1::before { content: ''; float: right; width: 76px; height: 1em; }
 .finding { margin-top: 18px; }
 .finding-lead { font-size: 1.1875rem; line-height: 1.35; font-weight: 700; }
 .finding-lead span { font-weight: 500; }
-.finding-count { margin-top: 8px; max-width: 62ch; }
+.finding-count { margin-top: 8px; max-width: 96ch; }
 .finding-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
 .judge-line { font-size: .875rem; line-height: 1.4; color: var(--ink-soft); max-width: 58ch; }
 .finding > .judge-line { margin-top: 6px; }
@@ -163,8 +163,7 @@ h1::before { content: ''; float: right; width: 76px; height: 1em; }
   .swap { grid-area: 2 / 2; align-self: center; justify-self: center; margin: 0; min-height: 60px; padding: 0 24px 0 20px; font-size: 1.1875rem; }
   .swap-icon { rotate: none; }
   .sheet { --fold: 40px; --hole: 7px; --hole-x: 26px; }
-  .paper { padding-right: 60px; }
-  .sheet.is-first .paper { padding-right: 84px; }
+  .paper { padding-right: 84px; } /* Same on both sides of the desk: a paper keeps its line breaks when it moves. */
   .sheet-name { height: calc(var(--u) * 2); line-height: calc(var(--u) * 1.900); font-size: 1rem; }
   .answer { max-height: calc(var(--u) * 7); }
   .marks { min-height: calc(var(--u) * 3.500); gap: 18px; }

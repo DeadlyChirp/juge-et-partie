@@ -88,8 +88,8 @@ def ten_duels(pairs: list[Pair]) -> list[int]:
 def run_gate(config: Path, old: str, new: str) -> dict[str, Any]:
     args = ["gate", "--baseline", old, "--candidate", new]
     done = subprocess.run(
-        [sys.executable, "-m", "juge.cli", "--config", str(config), *args], capture_output=True, text=True, encoding="utf-8"
-    )
+        [sys.executable, "-m", "juge.cli", "--config", str(config), *args], capture_output=True, text=True, encoding="utf-8", check=False
+    )  # A refusal is exit code 1, which is a result here, not an error.
     if done.returncode == 2:
         raise SystemExit(done.stderr)
     return {"baseline": old, "candidate": new, "command": f"juge {' '.join(args)}", "exit_code": done.returncode, "output": done.stdout}
@@ -121,9 +121,11 @@ def readme_table(report: dict[str, Any]) -> str:
     )
     lines += [
         "",
-        f"{report['sample']['sampled']} pairs, {report['sample']['questions']} questions, temperature 0, verdicts recorded on "
-        f"{report['sample']['verdicts_recorded']}. Two human experts who marked the same pair agree in {interval(people['agree'])} of cases, "
-        f"kappa {people['kappa']:.2f} ({people['kappa_low']:.2f} to {people['kappa_high']:.2f}).",
+        (
+            f"{report['sample']['sampled']} pairs, {report['sample']['questions']} questions, temperature 0, verdicts recorded on "
+            f"{report['sample']['verdicts_recorded']}. Two human experts who marked the same pair agree in {interval(people['agree'])} of cases, "
+            f"kappa {people['kappa']:.2f} ({people['kappa_low']:.2f} to {people['kappa_high']:.2f})."
+        ),
         "",
         *[
             f"Reasons first, `{family}`: {e['only_new']} pairs start to depend on the order and {e['only_old']} stop "

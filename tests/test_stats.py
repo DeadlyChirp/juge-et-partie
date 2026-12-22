@@ -65,7 +65,7 @@ def test_benjamini_hochberg_matches_statsmodels(p: list[float]) -> None:
 def test_bootstrap_is_reproducible_and_moves_whole_questions() -> None:
     values = np.repeat([0.0, 1.0], 50)
     clusters = np.repeat(np.arange(10), 10)
-    mean = lambda i: float(values[i].mean())  # noqa: E731
+    mean = lambda i: float(values[i].mean())
     lo, hi = stats.cluster_bootstrap(clusters, mean, seed=1)
     assert (lo, hi) == stats.cluster_bootstrap(clusters, mean, seed=1)
     # Ten questions, all-or-nothing answers: the honest interval is far wider than 100 independent rows suggest.
