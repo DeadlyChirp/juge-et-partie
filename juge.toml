@@ -1,0 +1,40 @@
+# Judge versions under test, and the rule a new version must pass before it replaces the one in production.
+[paths]
+pairs = "data/pairs.jsonl"
+verdicts = "data/verdicts"
+prompts = "prompts"
+
+[judges.granite-v1]
+model = "granite4:micro-h"
+prompt = "v1"
+
+[judges.granite-v2]
+model = "granite4:micro-h"
+prompt = "v2"
+
+# v3 is not a prompt: it reads each pair in both orders and answers "tie" when it contradicts itself.
+[judges.granite-v3]
+model = "granite4:micro-h"
+prompt = "v1"
+reads = 2
+
+[judges.qwen-v1]
+model = "qwen3.5:4b-q4_K_M"
+prompt = "v1"
+
+[judges.qwen-v2]
+model = "qwen3.5:4b-q4_K_M"
+prompt = "v2"
+
+[judges.qwen-v3]
+model = "qwen3.5:4b-q4_K_M"
+prompt = "v1"
+reads = 2
+
+[gate]
+baseline = "granite-v1"
+candidate = "granite-v3"
+alpha = 0.05
+max_loss = 0.05
+min_kappa_low = 0.0
+max_changed = 0.25

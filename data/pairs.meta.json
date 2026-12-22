@@ -1,0 +1,9 @@
+{
+  "pairs_in_dataset": 910,
+  "too_long": 0,
+  "max_chars": 9000,
+  "sampled": 300,
+  "questions": 80,
+  "votes": 561,
+  "seed": 20261222
+}
