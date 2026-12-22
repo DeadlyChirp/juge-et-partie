@@ -1,0 +1,57 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run mypy
+      - run: uv run pytest
+
+  gate:
+    name: gate, judge version in this repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      # Recorded verdicts only: no model, no key, no cost. Exit code 1 stops the build.
+      - run: uv run juge gate | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  gate-known-bad:
+    name: gate, a version known to be worse must be refused
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - name: expect exit code 1
+        run: |
+          code=0
+          uv run juge gate --baseline granite-v1 --candidate granite-v2 || code=$?
+          test "$code" -eq 1
+
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - uses: pnpm/action-setup@v5
+        with: { version: 12 }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # The published numbers must be the ones that the recorded verdicts give.
+      - run: uv run python scripts/build_results.py && git diff --exit-code results web/public/duels.json
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e

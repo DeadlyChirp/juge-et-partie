@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from juge.judges import Judge, Ollama, OpenAICompatible, parse_verdict
+from juge.judges import Judge, Ollama, OpenAICompatible, parse_reason, parse_verdict
 
 
 @pytest.mark.parametrize(
@@ -21,6 +21,12 @@ from juge.judges import Judge, Ollama, OpenAICompatible, parse_verdict
 )
 def test_only_the_three_allowed_words_are_verdicts(raw: str, verdict: str) -> None:
     assert parse_verdict(raw) == verdict
+
+
+def test_a_reason_is_kept_only_when_it_is_complete() -> None:
+    assert parse_reason('{"reason": " B is wrong. ", "winner": "first"}') == "B is wrong."
+    assert parse_reason('{"winner": "first"}') == ""
+    assert parse_reason('{"reason": "cut in the mid') == ""
 
 
 @pytest.fixture

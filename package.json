@@ -1,0 +1,25 @@
+{
+  "name": "juge-et-partie",
+  "version": "0.1.0",
+  "description": "Static page of Juge et partie: swap two exam papers and watch an AI judge change its mind.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Thanh Long TANG",
+  "scripts": {
+    "dev": "vite --port 8831 --strictPort --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource/spectral": "^5.2.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

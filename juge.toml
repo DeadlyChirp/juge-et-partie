@@ -3,6 +3,7 @@
 pairs = "data/pairs.jsonl"
 verdicts = "data/verdicts"
 prompts = "prompts"
+recorded = "2026-12-22"
 
 [judges.granite-v1]
 model = "granite4:micro-h"
@@ -32,9 +33,9 @@ prompt = "v1"
 reads = 2
 
 [gate]
-baseline = "granite-v1"
-candidate = "granite-v3"
-alpha = 0.05
-max_loss = 0.05
-min_kappa_low = 0.0
-max_changed = 0.25
+baseline = "qwen-v1"    # in production
+candidate = "qwen-v3"   # wants to replace it
+alpha = 0.05            # risk of calling an equal judge worse
+max_loss = 0.05         # a loss of 5 points of agreement must be ruled out
+min_kappa_low = 0.0     # the judge must be better than chance, interval included
+max_changed = 0.25      # share of pairs whose winner may depend on the order

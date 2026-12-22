@@ -17,8 +17,9 @@ def judge(prompt: str = "You are a judge.") -> Judge:
 
 def test_a_verdict_written_once_is_read_back_by_its_exact_input(tmp_path: Path) -> None:
     cache = VerdictCache(tmp_path)
-    cache.append(judge(), "swap", {"qid": 1}, "q", "one", "two", "first", "{}")
+    cache.append(judge(), "swap", {"qid": 1}, "q", "one", "two", "first", "{raw}")
     again = VerdictCache(tmp_path)
+    assert again.raw(judge(), "q", "one", "two") == "{raw}"
     assert again.get(judge(), "q", "one", "two") == "first"
     assert again.get(judge(), "q", "two", "one") is None
 

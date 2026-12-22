@@ -58,6 +58,15 @@ def parse_verdict(raw: str) -> str:
     return winner if winner in VERDICTS else "invalid"
 
 
+def parse_reason(raw: str) -> str:
+    """The justification, when the prompt asks for one and the model gave it in full."""
+    try:
+        reason = json.loads(raw).get("reason", "")
+    except (json.JSONDecodeError, AttributeError):
+        return ""
+    return str(reason).strip()
+
+
 class Backend(Protocol):
     def ask(self, judge: Judge, question: str, first: str, second: str) -> tuple[str, str]:
         """Returns the verdict and the raw text of the model."""

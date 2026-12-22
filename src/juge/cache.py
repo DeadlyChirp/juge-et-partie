@@ -21,7 +21,7 @@ class VerdictCache:
     def __init__(self, folder: Path) -> None:
         self.folder = folder
         self.duplicates = 0
-        self._verdicts: dict[str, str] = {}
+        self._records: dict[str, tuple[str, str]] = {}  # key: (verdict, raw text of the model)
         self._prompts: dict[tuple[str, str], set[str]] = {}
         self._lock = threading.Lock()
         for path in sorted(folder.glob("*.jsonl")):
@@ -32,13 +32,18 @@ class VerdictCache:
     def _remember(self, record: dict[str, Any]) -> None:
         judge = record["judge"]
         self._prompts.setdefault((judge["model"], judge["prompt"]), set()).add(judge["prompt_sha"])
-        if record["key"] in self._verdicts:
+        if record["key"] in self._records:
             self.duplicates += 1  # Two collectors overlapped once: the first line is the one that counts.
         else:
-            self._verdicts[record["key"]] = record["verdict"]
+            self._records[record["key"]] = (record["verdict"], record["raw"])
 
     def get(self, judge: Judge, question: str, first: str, second: str) -> str | None:
-        return self._verdicts.get(key(judge, question, first, second))
+        found = self._records.get(key(judge, question, first, second))
+        return found[0] if found else None
+
+    def raw(self, judge: Judge, question: str, first: str, second: str) -> str:
+        """The text the model wrote, for people who want to read its reasons."""
+        return self._records[key(judge, question, first, second)][1]
 
     def check(self, judge: Judge) -> None:
         """Refuses a prompt that was edited but kept its name: its old verdicts belong to another judge."""
