@@ -25,6 +25,7 @@ from juge.study import Study, load_study
 ROOT = Path(__file__).parents[1]
 REVEAL_VERSION = "granite-v2"
 FIRST_DUEL = (101, "gpt-3.5-turbo", "llama-13b")
+OPENING_QUESTION = 112  # "A tech startup invests $8000...": one paper adds up, the other does not.
 GATE_RUNS = (("granite-v1", "granite-v2"), ("qwen-v1", "qwen-v3"))
 
 
@@ -74,7 +75,10 @@ def web_duels(study: Study, names: list[str]) -> list[dict[str, Any]]:
 
 
 def ten_duels(pairs: list[Pair]) -> list[int]:
-    """The ten shortest pairs on ten different questions that at least two people judged, without the first duel's question."""
+    """The ten shortest pairs on ten different questions that at least two people judged, without the first duel's question.
+
+    The choice is by rule, only the opening pair is set by hand: one with a right answer and a wrong one.
+    """
     order = sorted(range(len(pairs)), key=lambda i: len(pairs[i].question) + len(pairs[i].text_a) + len(pairs[i].text_b))
     seen = {FIRST_DUEL[0]}
     chosen: list[int] = []
@@ -82,7 +86,7 @@ def ten_duels(pairs: list[Pair]) -> list[int]:
         if pairs[i].qid not in seen and len(pairs[i].votes) >= 2 and len(chosen) < 10:
             seen.add(pairs[i].qid)
             chosen.append(i)
-    return chosen
+    return sorted(chosen, key=lambda i: pairs[i].qid != OPENING_QUESTION)
 
 
 def run_gate(config: Path, old: str, new: str) -> dict[str, Any]:

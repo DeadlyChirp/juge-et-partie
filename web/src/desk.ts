@@ -244,8 +244,8 @@ function tell(): void {
   } else {
     head = [say('Mêmes copies.', 'Same papers.'), say('Autre gagnante.', 'Another winner.')];
     lead = v1 === 'white'
-      ? say('Il couronne la première copie qu’il lit, quelle qu’elle soit.', 'It crowns the first paper it reads, whichever that is.')
-      : say('Il couronne la seconde copie qu’il lit, quelle qu’elle soit.', 'It crowns the second paper it reads, whichever that is.');
+      ? say('Ici, il couronne la première copie qu’il lit, quelle qu’elle soit.', 'Here it crowns the first paper it reads, whichever that is.')
+      : say('Ici, il couronne la seconde copie qu’il lit, quelle qu’elle soit.', 'Here it crowns the second paper it reads, whichever that is.');
   }
   title.replaceChildren(head[0], h('br'), head[1]);
 

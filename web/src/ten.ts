@@ -1,6 +1,7 @@
-import { allDuels, report, reveal, summaryFr } from './data.ts';
+import { allDuels, report, reveal, summaryFr, version } from './data.ts';
 import { h } from './dom.ts';
 import { getLang, num, pct, say } from './i18n.ts';
+import { judgeName } from './names.ts';
 import { agreement, kappa } from './stats.ts';
 import type { Duel } from './types.ts';
 
@@ -28,8 +29,8 @@ export function ten(): HTMLElement {
   return h('section', { class: 'part' },
     h('h2', {}, say('À vous de juger, sans voir le juge', 'Your turn, without seeing the judge')),
     h('p', { class: 'intro' }, say(
-      'Dix paires courtes, déjà notées par des experts humains. Dites laquelle répond le mieux. À la fin, vous comparez vos choix aux leurs et à ceux du juge.',
-      'Ten short pairs that human experts already marked. Say which one answers best. At the end, compare your choices with theirs and with the judge’s.')),
+      'Dix paires courtes, déjà notées par des experts humains. Dites laquelle répond le mieux, ou « ex æquo » si elles se valent, même dans l’erreur. À la fin, vous comparez vos choix aux leurs et à ceux du juge.',
+      'Ten short pairs that human experts already marked. Say which one answers best, or “tie” if they are as good, or as wrong, as each other. At the end, compare your choices with theirs and with the judge’s.')),
     box);
 }
 
@@ -57,6 +58,7 @@ function result(box: HTMLElement, duels: Duel[]): void {
   const people = duels.map((d) => d.label);
   const judge = duels.map(judgeSays);
   const n = duels.length;
+  const everywhere = version(reveal.version).agreement.agree;
   const same = (list: string[]) => Math.round(agreement(list, people) * n);
   const cell = (side: string, truth: string) => h('td', { class: side === truth ? '' : 'is-off' }, h('i', { class: `chip chip-${side}`, 'aria-hidden': 'true' }), paperOf(side));
   const heads = ['', say('Vous', 'You'), say('Juge', 'Judge'), say('Experts', 'Experts')];
@@ -66,8 +68,8 @@ function result(box: HTMLElement, duels: Duel[]): void {
       `D’accord avec les experts : vous, ${same(answers)} fois sur ${n}. Le juge, ${same(judge)} fois sur ${n}.`,
       `In agreement with the experts: you, ${same(answers)} times out of ${n}. The judge, ${same(judge)} times out of ${n}.`))),
     h('p', { class: 'intro' }, say(
-      `Votre kappa, c’est-à-dire l’accord une fois le hasard retiré : ${num(kappa(answers, people), 2)}. Celui du juge : ${num(kappa(judge, people), 2)}. Dix paires, c’est un jeu, pas une mesure. Sur tout l’échantillon, deux experts qui notent la même paire ne sont d’accord que dans ${pct(report.people.agree.rate)} des cas : on ne peut pas demander 100 % à un juge.`,
-      `Your kappa, agreement once chance is removed: ${num(kappa(answers, people), 2)}. The judge’s: ${num(kappa(judge, people), 2)}. Ten pairs make a game, not a measurement. Over the whole sample, two experts who mark the same pair agree in only ${pct(report.people.agree.rate)} of cases: nobody can ask a judge for 100%.`)), again),
+      `Votre kappa, c’est-à-dire l’accord une fois le hasard retiré : ${num(kappa(answers, people), 2)}. Celui du juge : ${num(kappa(judge, people), 2)}. Le juge est ici ${judgeName(reveal.version)}. Dix paires courtes, c’est un jeu, pas une mesure : sur les ${num(everywhere.n)} paires, il n’est d’accord avec les experts que dans ${pct(everywhere.rate)} des cas. Et deux experts qui notent la même paire ne sont d’accord que dans ${pct(report.people.agree.rate)} des cas : on ne peut pas demander 100 % à un juge.`,
+      `Your kappa, agreement once chance is removed: ${num(kappa(answers, people), 2)}. The judge’s: ${num(kappa(judge, people), 2)}. The judge here is ${judgeName(reveal.version)}. Ten short pairs make a game, not a measurement: over all ${num(everywhere.n)} pairs it agrees with the experts in only ${pct(everywhere.rate)} of cases. And two experts who mark the same pair agree in only ${pct(report.people.agree.rate)} of cases: nobody can ask a judge for 100%.`)), again),
     h('table', { class: 'ten-table' },
       h('thead', {}, h('tr', {}, ...heads.map((t) => (t ? h('th', { scope: 'col' }, t) : h('td'))))),
       h('tbody', {}, ...duels.map((_, i) => h('tr', {}, h('th', { scope: 'row' }, String(i + 1)),
