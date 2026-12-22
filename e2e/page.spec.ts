@@ -101,3 +101,23 @@ test('English is one click away and is remembered', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('h1')).toContainText('This judge is an AI.');
 });
+
+test('the share where the order decides can be added up from what the page prints', async ({ page }) => {
+  await open(page, '/?lang=fr');
+  const rows = page.locator('.choice');
+  const count = await rows.count();
+  expect(count).toBeGreaterThan(0);
+  let checked = 0;
+  for (let i = 0; i < count; i++) {
+    const text = (await rows.nth(i).locator('.choice-value').innerText()).replace(/\u00a0/g, ' ');
+    const sum = text.match(/(\d+) \+ (\d+) \+ (\d+) \+ (\d+) = (\d+) sur (\d+)/);
+    expect(sum, text).not.toBeNull();
+    const [a, b, c, d, total, n] = sum!.slice(1).map(Number) as [number, number, number, number, number, number];
+    expect(a + b + c + d).toBe(total);
+    const shown = Number(text.match(/^(\d+) %/)![1]);
+    expect(Math.round((100 * total) / n)).toBe(shown);
+    checked++;
+  }
+  expect(checked).toBe(count);
+  await expect(page.locator('.choices legend')).toContainText('ou une réponse devient illisible');
+});
