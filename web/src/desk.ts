@@ -294,7 +294,8 @@ const recorded = (): string => new Date(report.sample.verdicts_recorded).toLocal
 
 const judgeLine = (): HTMLElement => h('p', { class: 'judge-line' },
   say(`Juge : ${judgeName(state.version)}. Verdicts réels, enregistrés le ${recorded()} et rejoués ici.`,
-    `Judge: ${judgeName(state.version)}. Real verdicts, recorded on ${recorded()} and replayed here.`));
+    `Judge: ${judgeName(state.version)}. Real verdicts, recorded on ${recorded()} and replayed here.`),
+  isFirstDuel() ? say(' Ce premier duel est choisi, les suivants sont tirés au sort.', ' This first duel is hand-picked, the next ones are drawn at random.') : '');
 
 async function drawAnother(): Promise<void> {
   try {
@@ -332,6 +333,7 @@ function build(): void {
   const question = h('p', { class: 'subject-original', lang: 'en' }, state.duel.question);
   root.replaceChildren(
     drawing(penSvg, 'pen'),
+    h('p', { class: 'byline' }, say('Un banc d’essai pour les IA qui notent. Projet personnel de Thanh Long TANG.', 'A test bench for AIs that grade. Personal project by Thanh Long TANG.')),
     h('h1', { id: 'title' }),
     h('div', { class: 'subject' }, h('b', {}, say('Sujet', 'Question')),
       h('div', {}, fr ? h('p', { class: 'subject-short' }, say(summaryFr(state.duel.qid), '')) : null, question)),
