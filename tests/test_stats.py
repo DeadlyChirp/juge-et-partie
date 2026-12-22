@@ -56,8 +56,9 @@ def test_mcnemar_matches_statsmodels(b: int, c: int) -> None:
     assert stats.mcnemar_exact(b, c) == pytest.approx(min(expected, 1.0))
 
 
-def test_benjamini_hochberg_matches_statsmodels() -> None:
-    p = [0.01, 0.04, 0.03, 0.005, 0.8, 0.2]
+# In the second list a larger p-value has a smaller raw correction, so the adjusted values must be made monotonic.
+@pytest.mark.parametrize("p", [[0.01, 0.04, 0.03, 0.005, 0.8, 0.2], [0.011, 0.01, 0.02, 0.6, 0.012]])
+def test_benjamini_hochberg_matches_statsmodels(p: list[float]) -> None:
     assert stats.benjamini_hochberg(p) == pytest.approx(multipletests(p, method="fdr_bh")[1].tolist())
 
 

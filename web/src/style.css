@@ -108,6 +108,7 @@ h1::before { content: ''; float: right; width: 76px; height: 1em; }
 .fold { position: absolute; top: 0; right: 0; width: var(--fold); height: var(--fold); background: linear-gradient(45deg, var(--back) 0 49%, transparent 50%); filter: drop-shadow(-1px 1px 1px #1732274d); }
 
 .sheet-name { height: var(--u); font-size: .875rem; line-height: calc(var(--u) + 2px); font-weight: 700; color: var(--ink-soft); }
+.sheet-name { touch-action: none; } /* The strip that a finger can drag; the rest of the sheet scrolls the page. */
 .answer {
   font: 500 var(--size)/var(--u) var(--text); color: var(--writing);
   white-space: pre-wrap; overflow-wrap: anywhere;
@@ -127,7 +128,7 @@ h1::before { content: ''; float: right; width: 76px; height: 1em; }
 .stamp small { font-size: .75rem; line-height: 1; font-weight: 700; }
 .stamp-2 { rotate: 3deg; }
 .stamp.is-pass { color: var(--writing); }
-.stamp.is-old { opacity: .62; }
+.stamp.is-old b, .stamp.is-old::before { opacity: .7; }
 
 .stamper { position: absolute; top: 0; left: 0; z-index: 6; width: 200px; height: 92px; pointer-events: none; opacity: 0; transform: translate(110vw, 120px) rotate(40deg); filter: drop-shadow(0 12px 8px #17322766); }
 
@@ -254,7 +255,7 @@ main .ten [tabindex="-1"]:focus { outline: none; }
 .seg-padded { background: var(--red); color: #fff; }
 .seg-mixed { background: var(--ink); color: #fff; }
 .seg-equal { background: var(--paper); }
-.seg-original { background: #5f8a77; color: #fff; }
+.seg-original { background: #3f6853; color: #fff; }
 .seg-invalid { background: var(--desk-shade); }
 
 /* ranking, on graph paper */

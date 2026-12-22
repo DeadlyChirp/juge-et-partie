@@ -130,6 +130,7 @@ async function swap(from?: Record<Paper, DOMRect>): Promise<void> {
   }
   await Promise.all(moving.map((a) => settled(a, 640)));
   if (mine !== turn) return;
+  moving.forEach((a) => a.finish()); // The stamp aims at where the papers end up.
   for (const p of ['white', 'yellow'] as const) sheets[p].style.zIndex = '';
   if (isNew) await press(mine);
   else tell();
@@ -251,8 +252,8 @@ function tell(): void {
   const extra = isFirstDuel() && v1 === 'white' && v2 === 'yellow'
     ? say('Or la jaune se trompe : quand on double le deuxième, on devient deuxième.', 'Yet the yellow one is wrong: when you overtake the second runner, you become second.') : '';
   const count = say(
-    `Sur ${num(n)} duels jugés deux fois, la première copie lue gagne les deux fois dans ${num(kinds.first)} cas (${pct(kinds.first / n)}). La seconde, dans ${num(kinds.second)}.`,
-    `Out of ${num(n)} duels judged twice, the first paper read wins both times in ${num(kinds.first)} cases (${pct(kinds.first / n)}). The second one, in ${num(kinds.second)}.`);
+    `Sur ${num(n)} duels jugés deux fois, la première copie lue gagne les deux fois dans ${num(kinds.first)} cas (${pct(kinds.first / n)}). La seconde, ${kinds.second ? `dans ${num(kinds.second)}` : 'jamais'}.`,
+    `Out of ${num(n)} duels judged twice, the first paper read wins both times in ${num(kinds.first)} cases (${pct(kinds.first / n)}). The second one, ${kinds.second ? `in ${num(kinds.second)}` : 'never'}.`);
   const r1 = reason(1);
   const r2 = reason(2);
   box.replaceChildren(...[
